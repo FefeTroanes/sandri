@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Diseño de Interiores y Diseño Lumínico — Luciana Collo & Sandra Gregorio</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes (signature calligraphy) & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            greige: '#D8D2CC',
+            'greige-light': '#E4DFDA',
+            taupe: '#8A7667',
+            'taupe-dark': '#726052',
+            alabaster: '#F5F2EE',
+            charcoal: '#1A1918',
+            'stone-text': '#5A544F',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -15px rgba(26, 25, 24, 0.12)',
+            card: '0 10px 30px -10px rgba(26, 25, 24, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Editorial Styling & Scroll Animations */
+    :root {
+      --bg-greige: #D8D2CC;
+      --accent-taupe: #8A7667;
+      --surface-alabaster: #F5F2EE;
+      --text-charcoal: #1A1918;
+      --text-secondary: #5A544F;
+      --border-hairline: rgba(26, 25, 24, 0.14);
+    }
+
+    body {
+      background-color: var(--bg-greige);
+      color: var(--text-charcoal);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hairline-border {
+      border-color: rgba(26, 25, 24, 0.14);
+    }
+
+    /* Smooth Reveal on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Architectural Image Frame Hover */
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+      background-color: #C9C2BA;
+    }
+
+    .photo-frame img {
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.035);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26, 25, 24, 0.55) 0%, rgba(26, 25, 24, 0) 45%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 1rem;
+    }
+
+    .photo-frame:hover .photo-overlay {
+      opacity: 1;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #D8D2CC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8A7667;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6F5E51;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-taupe selection:text-alabaster">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (Fixed Minimalist Backdrop-Blur)                   -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-greige/85 backdrop-blur-md border-b hairline-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Lockup -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none" aria-label="Inicio">
+        <div class="flex items-center gap-2">
+          <!-- Mini SG Monogram -->
+          <svg class="w-8 h-8 text-charcoal transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="8" y="76" font-family="'Cormorant Garamond', Georgia, serif" font-size="88" font-weight="400" fill="currentColor">S</text>
+            <text x="44" y="92" font-family="'Cormorant Garamond', Georgia, serif" font-size="88" font-weight="400" fill="currentColor">G</text>
+            <rect x="4" y="45" width="112" height="14" fill="#D8D2CC"/>
+            <text x="60" y="54" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.2" font-weight="600" letter-spacing="2.2" fill="currentColor">SANDRA GREGORIO</text>
+          </svg>
+          <span class="h-6 w-px bg-charcoal/20"></span>
+          <div class="leading-none">
+            <span class="font-script text-2xl text-charcoal block -mb-1">Luciana Collo</span>
+            <span class="text-[8px] uppercase tracking-[0.28em] text-stone-text block">Interiorismo</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.2em] font-medium text-charcoal/85">
+        <a href="#inicio" class="hover:text-taupe transition-colors py-2">Inicio</a>
+        <a href="#estudio" class="hover:text-taupe transition-colors py-2">El Estudio</a>
+        <a href="#diseno-luminico" class="hover:text-taupe transition-colors py-2">Diseño Lumínico</a>
+        <a href="#diseno-interiores" class="hover:text-taupe transition-colors py-2">Diseño de Interiores</a>
+        <a href="#proyectos" class="hover:text-taupe transition-colors py-2">Proyectos</a>
+        <a href="#contacto" class="px-4 py-2.5 rounded-full bg-taupe text-alabaster hover:bg-taupe-dark transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl border hairline-border text-charcoal hover:bg-alabaster/60 transition-colors" aria-label="Abrir menú">
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-alabaster border-b hairline-border px-6 py-6 space-y-3 shadow-editorial">
+      <a href="#inicio" class="mobile-nav-link block py-2 text-xs uppercase tracking-[0.22em] text-charcoal hover:text-taupe">Inicio</a>
+      <a href="#estudio" class="mobile-nav-link block py-2 text-xs uppercase tracking-[0.22em] text-charcoal hover:text-taupe">El Estudio</a>
+      <a href="#diseno-luminico" class="mobile-nav-link block py-2 text-xs uppercase tracking-[0.22em] text-charcoal hover:text-taupe">Diseño Lumínico</a>
+      <a href="#diseno-interiores" class="mobile-nav-link block py-2 text-xs uppercase tracking-[0.22em] text-charcoal hover:text-taupe">Diseño de Interiores</a>
+      <a href="#proyectos" class="mobile-nav-link block py-2 text-xs uppercase tracking-[0.22em] text-charcoal hover:text-taupe">Proyectos</a>
+      <a href="#contacto" class="mobile-nav-link block mt-3 text-center py-3 rounded-xl bg-taupe text-alabaster text-xs uppercase tracking-[0.22em]">Contacto</a>
+    </div>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- ===================================================================== -->
+    <!-- 1. PORTADA / HERO (Página 1 del PDF)                                  -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="relative overflow-hidden border-b hairline-border">
+      <!-- Geometric Accent Block #8A7667 inspired by PDF Page 1 -->
+      <div class="hidden md:block absolute top-0 left-0 w-[42%] h-44 bg-taupe pointer-events-none"></div>
+      <div class="hidden md:block absolute bottom-0 right-0 w-44 h-64 bg-taupe pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 lg:py-20">
+        <!-- Editorial Triptych Gallery (3 B&W Photos from Page 1) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+          <!-- Photo 1 (Left): Sandra Gregorio B&W balcony portrait -->
+          <div class="md:col-span-4 photo-frame rounded-2xl shadow-editorial aspect-[3/4] md:aspect-auto md:h-[480px] lg:h-[530px] reveal"
+               data-lightbox-src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85"
+               data-lightbox-caption="Sandra Gregorio — Diseñadora de Interiores especializada en Luminotecnia (Portada, Pág. 1)">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x800/8A7667/F5F2EE?text=Sandra+Gregorio';"
+              alt="Retrato en blanco y negro de Sandra Gregorio apoyada en la baranda de vidrio del balcón con vista al río y árboles"
+              class="w-full h-full object-cover grayscale contrast-110"
+            />
+            <div class="photo-overlay">
+              <span class="text-alabaster text-xs tracking-wider uppercase font-medium">Sandra Gregorio</span>
+              <span class="text-alabaster/90 text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+            </div>
+          </div>
+
+          <!-- Photo 2 (Center): Both designers together in studio B&W -->
+          <div class="md:col-span-4 photo-frame rounded-2xl shadow-editorial aspect-[3/4] md:aspect-auto md:h-[480px] lg:h-[530px] reveal"
+               style="transition-delay: 120ms;"
+               data-lightbox-src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85"
+               data-lightbox-caption="Sandra Gregorio & Luciana Collo — Estudio de Diseño de Interiores y Diseño Lumínico (Portada, Pág. 1)">
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x800/5A544F/F5F2EE?text=Estudio+Collo+%26+Gregorio';"
+              alt="Retrato de estudio en blanco y negro de ambas diseñadoras juntas frente a pared texturada (Sandra Gregorio a la izquierda y Luciana Collo a la derecha)"
+              class="w-full h-full object-cover grayscale contrast-110"
+            />
+            <div class="photo-overlay">
+              <span class="text-alabaster text-xs tracking-wider uppercase font-medium">El Estudio</span>
+              <span class="text-alabaster/90 text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+            </div>
+          </div>
+
+          <!-- Photo 3 (Right): Luciana Collo B&W balcony portrait -->
+          <div class="md:col-span-4 photo-frame rounded-2xl shadow-editorial aspect-[3/4] md:aspect-auto md:h-[480px] lg:h-[530px] reveal"
+               style="transition-delay: 240ms;"
+               data-lightbox-src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=85"
+               data-lightbox-caption="Luciana Collo — Diseñadora de Interiores (Portada, Pág. 1)">
+            <img
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x800/8A7667/F5F2EE?text=Luciana+Collo';"
+              alt="Retrato en blanco y negro de Luciana Collo apoyada en la baranda de vidrio del balcón con vista al río y árboles"
+              class="w-full h-full object-cover grayscale contrast-110"
+            />
+            <div class="photo-overlay">
+              <span class="text-alabaster text-xs tracking-wider uppercase font-medium">Luciana Collo</span>
+              <span class="text-alabaster/90 text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cover Title Block (Exact PDF Page 1 Typography) -->
+        <div class="mt-10 sm:mt-14 pt-8 border-t hairline-border flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+          <div>
+            <p class="text-xs uppercase tracking-[0.35em] text-stone-text mb-2">Rosario · Buenos Aires · Argentina</p>
+            <h1 class="font-serif text-5xl sm:text-7xl lg:text-[5.5rem] font-normal tracking-[0.14em] text-charcoal leading-none">
+              PORTFOLIO
+            </h1>
+            <p class="font-serif italic text-2xl sm:text-3xl lg:text-4xl text-charcoal/90 mt-3">
+              Diseño de Interiores y Diseño Luminico
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#proyectos" class="px-6 py-3.5 rounded-full bg-charcoal text-alabaster text-xs uppercase tracking-[0.2em] hover:bg-taupe transition-colors shadow-card">
+              Explorar Proyectos
+            </a>
+            <a href="#contacto" class="px-6 py-3.5 rounded-full border border-charcoal/30 text-charcoal text-xs uppercase tracking-[0.2em] hover:bg-alabaster transition-colors">
+              Contactar Estudio
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. EL ESTUDIO / PRESENTACIÓN (Página 2 del PDF)                       -->
+    <!-- ===================================================================== -->
+    <section id="estudio" class="py-16 sm:py-24 lg:py-28 border-b hairline-border bg-alabaster/55">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <!-- Left: 3 Overlapping Circular Photographs from Page 2 -->
+          <div class="lg:col-span-6 flex justify-center reveal">
+            <div class="relative w-full max-w-[460px] h-[460px] sm:h-[520px]">
+              <!-- Circle 1 (Top Right): Bedroom with warm perimeter lighting on curved headboard -->
+              <div class="photo-frame absolute top-0 right-2 sm:right-4 w-52 h-52 sm:w-64 sm:h-64 rounded-full border-4 border-alabaster shadow-editorial z-10"
+                   data-lightbox-src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=85"
+                   data-lightbox-caption="Dormitorio con iluminación perimetral cálida en respaldo curvo (El Estudio, Pág. 2)">
+                <img
+                  src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/500x500/8A7667/F5F2EE?text=Dormitorio+Iluminacion';"
+                  alt="Dormitorio con iluminación perimetral cálida en respaldo curvo"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Circle 2 (Middle Left): Custom wood bookcase with integrated warm LED strips -->
+              <div class="photo-frame absolute top-32 sm:top-36 left-0 sm:left-2 w-52 h-52 sm:w-64 sm:h-64 rounded-full border-4 border-alabaster shadow-editorial z-20"
+                   data-lightbox-src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=85"
+                   data-lightbox-caption="Biblioteca de madera a medida con tiras LED cálidas integradas (El Estudio, Pág. 2)">
+                <img
+                  src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/500x500/5A544F/F5F2EE?text=Biblioteca+LED';"
+                  alt="Biblioteca de madera a medida con tiras LED cálidas integradas"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Circle 3 (Bottom Right): Vertical slatted wall with hanging plants, stone texture & warm light -->
+              <div class="photo-frame absolute bottom-0 right-4 sm:right-8 w-52 h-52 sm:w-64 sm:h-64 rounded-full border-4 border-alabaster shadow-editorial z-30"
+                   data-lightbox-src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85"
+                   data-lightbox-caption="Pared de listones verticales con plantas colgantes, textura de piedra e iluminación cálida (El Estudio, Pág. 2)">
+                <img
+                  src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/500x500/8A7667/F5F2EE?text=Texturas+y+Luz';"
+                  alt="Pared de listones verticales con plantas colgantes, textura de piedra e iluminación cálida"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Exact Presentation Copy from PDF Page 2 -->
+          <div class="lg:col-span-6 reveal" style="transition-delay: 140ms;">
+            <span class="inline-block text-xs uppercase tracking-[0.3em] text-taupe font-semibold mb-3">
+              El Estudio · Filosofía Integral
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-charcoal leading-tight mb-7">
+              Materialidad y luz en perfecta armonía
+            </h2>
+
+            <div class="space-y-5 text-charcoal/90 text-[15px] sm:text-base leading-relaxed font-normal">
+              <p>
+                Somos un estudio que fusiona el diseño de interiores y el diseño lumínico, especializado en crear espacios integrales con identidad propia.
+              </p>
+              <p class="font-medium text-charcoal">
+                Creemos que un espacio cobra vida cuando la materialidad y la luz se encuentran en perfecta armonía.
+              </p>
+              <p>
+                Abordamos proyectos residenciales, comerciales y realizamos mobiliario a medida, desde una mirada técnica, sensible y profesional, con un enfoque que combina funcionalidad, estética y escucha activa.
+              </p>
+              <p>
+                Diseñamos ambientes que acompañan la vida cotidiana y reflejan la identidad de quienes los habitan respondiendo a sus verdaderas necesidades. Pensamos las distribuciones, elegimos los materiales, diseñamos el mobiliario evaluando en simultáneo la luz exacta para esculpir esas formas, resaltar texturas, generar atmósferas y crear escenas únicas.
+              </p>
+              <p>
+                Trabajamos de forma integral, acompañando a nuestros clientes desde la idea inicial hasta la ejecución del proyecto, con atención a cada detalle técnico y estético. Nos apasiona transformar espacios reales en lugares con alma, donde la espacialidad y la luz se unen para ser vividas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SECCIÓN I: DISEÑO LUMÍNICO — PERFIL SANDRA GREGORIO (Página 3)     -->
+    <!-- ===================================================================== -->
+    <section id="diseno-luminico" class="relative py-16 sm:py-24 border-b hairline-border overflow-hidden">
+      <!-- Accent Block #8A7667 matching PDF Page 3 -->
+      <div class="hidden lg:block absolute top-0 right-0 w-[38%] h-full bg-taupe/90 pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left: Portrait Photo from Page 3 -->
+          <div class="lg:col-span-5 reveal">
+            <div class="photo-frame rounded-2xl shadow-editorial aspect-[3/4] max-w-md mx-auto lg:max-w-none"
+                 data-lightbox-src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=85"
+                 data-lightbox-caption="Sandra Gregorio — Diseñadora de Interiores especializada en luminotecnia (Pág. 3)">
+              <img
+                src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/650x860/5A544F/F5F2EE?text=Sandra+Gregorio';"
+                alt="Retrato en blanco y negro de Sandra Gregorio sonriendo en el balcón con vista al río"
+                class="w-full h-full object-cover grayscale contrast-110"
+              />
+              <div class="photo-overlay">
+                <span class="text-alabaster text-xs tracking-wider uppercase">Sandra Gregorio</span>
+                <span class="text-alabaster/90 text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ver retrato</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Profile Card + Monogram SG SANDRA GREGORIO -->
+          <div class="lg:col-span-7 reveal" style="transition-delay: 120ms;">
+            <div class="bg-alabaster rounded-3xl p-7 sm:p-10 lg:p-12 shadow-editorial border hairline-border">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 mb-7 border-b hairline-border">
+                <div>
+                  <span class="text-xs uppercase tracking-[0.28em] text-taupe font-semibold block mb-1">Sección I</span>
+                  <h2 class="font-serif text-4xl sm:text-5xl text-charcoal leading-none">Diseño Luminico</h2>
+                  <p class="font-serif italic text-xl sm:text-2xl text-stone-text mt-2">Acerca de mi...</p>
+                </div>
+
+                <!-- Monogram SVG: SG / SANDRA GREGORIO -->
+                <div class="shrink-0" aria-label="Monograma SG Sandra Gregorio">
+                  <svg class="w-32 h-28 text-charcoal" viewBox="0 0 180 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="12" y="106" font-family="'Cormorant Garamond', Georgia, serif" font-size="122" font-weight="400" fill="currentColor">S</text>
+                    <text x="64" y="130" font-family="'Cormorant Garamond', Georgia, serif" font-size="122" font-weight="400" fill="currentColor">G</text>
+                    <rect x="4" y="64" width="172" height="19" fill="#F5F2EE"/>
+                    <text x="90" y="77" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.2" font-weight="600" letter-spacing="3.2" fill="currentColor">SANDRA GREGORIO</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Exact Bio Text from PDF Page 3 -->
+              <div class="space-y-4 text-charcoal/90 text-[15px] sm:text-base leading-relaxed">
+                <p class="font-medium text-charcoal">
+                  Hola, soy Sandra Gregorio, Diseñadora de Interiores especializada en luminotecnia.
+                </p>
+                <p>
+                  Concibo la luz como la herramienta clave para proyectar, transformar y dar vida a cada espacio.
+                </p>
+                <p>
+                  Mi función es entender la lógica y las dinámicas de cada lugar para diseñar una propuesta lumínica óptima, que responda a las necesidades reales y al rendimiento adecuado de cada actividad que los clientes lleven a cabo.
+                </p>
+                <p>
+                  Analizo en detalle la arquitectura, los materiales y la distribución para lograr un equilibrio perfecto entre rigor técnico, funcionalidad y valor estético.
+                </p>
+                <p>
+                  Respaldada por más de 15 años de experiencia en el rubro, trabajo con una mirada sensible, analítica e integral, asegurando que cada proyecto acompañe la vida cotidiana, potenciando la armonía y el confort de quienes lo habitan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE PROJECT FILTER BAR                                        -->
+    <!-- ===================================================================== -->
+    <section id="proyectos" class="pt-14 sm:pt-20 pb-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b hairline-border reveal">
+          <div>
+            <span class="text-xs uppercase tracking-[0.3em] text-taupe font-semibold block mb-2">Obras Seleccionadas</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-charcoal">Proyectos del Estudio</h2>
+          </div>
+
+          <!-- Interactive Filter Controls -->
+          <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filtrar proyectos por disciplina">
+            <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-all bg-charcoal text-alabaster shadow-card">
+              Todos (9)
+            </button>
+            <button type="button" data-filter="luminico" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-all bg-alabaster text-charcoal hover:bg-taupe hover:text-alabaster border hairline-border">
+              Diseño Lumínico (4)
+            </button>
+            <button type="button" data-filter="interiorismo" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-all bg-alabaster text-charcoal hover:bg-taupe hover:text-alabaster border hairline-border">
+              Interiorismo Integral (5)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. PROYECTOS DE DISEÑO LUMÍNICO (Páginas 4 a 11 del PDF)              -->
+    <!-- ===================================================================== -->
+    <div id="grupo-luminico" class="space-y-16 sm:space-y-24 py-10 sm:py-14">
+
+      <!-- PROYECTO 1: Diseño de local comercial (Páginas 4 y 5) -->
+      <article class="project-card max-w-7xl mx-auto px-4 sm:px-8 reveal" data-category="luminico">
+        <div class="bg-alabaster rounded-3xl p-6 sm:p-10 lg:p-12 shadow-editorial border hairline-border">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Project Info & Technical Ficha -->
+            <div class="lg:col-span-5 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs uppercase tracking-[0.25em] text-taupe font-semibold">Proyecto 01 · Diseño Lumínico</span>
+                  <!-- SG Monogram Stamp -->
+                  <svg class="w-12 h-10 text-charcoal/80 shrink-0" viewBox="0 0 120 110" fill="none">
+                    <text x="8" y="76" font-family="'Cormorant Garamond', serif" font-size="88" fill="currentColor">S</text>
+                    <text x="44" y="92" font-family="'Cormorant Garamond', serif" font-size="88" fill="currentColor">G</text>
+                    <rect x="4" y="45" width="112" height="14" fill="#F5F2EE"/>
+                    <text x="60" y="54" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.2" font-weight="600" letter-spacing="2.2" fill="currentColor">SANDRA GREGORIO</text>
+                  </svg>
+                </div>
+
+                <h3 class="font-serif text-3xl sm:text-4xl text-charcoal mb-6">Diseño de local comercial</h3>
+
+                <div class="space-y-4 text-charcoal/90 text-[15px] leading-relaxed mb-8">
+                  <p>
+                    Desarrollo del proyecto lumínico integral para el local comercial Juleriaque - SHE.
+                  </p>
+                  <p>
+                    Trabajando en colaboración directa con el estudio ESH Arquitectura.
+                  </p>
+                  <p>
+                    El diseño de iluminación se planificó minuciosamente para dialogar con la arquitectura comercial, potenciando la exhibición de los productos de cosmética y creando una atmósfera inmersiva.
+                  </p>
+                  <p>
+                    El alcance del trabajo incluyó la conceptualización estética, el cálculo lumínico, la selección de luminarias y la especificación técnica necesaria para la puesta en valor de la marca.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Ficha Técnica -->
+              <div class="bg-greige/60 rounded-2xl p-5 border hairline-border space-y-2 text-xs sm:text-sm">
+                <p><strong class="font-semibold text-charcoal">Ubicación:</strong> <span class="text-stone-text">Córdoba 1351 - Rosario</span></p>
+                <p><strong class="font-semibold text-charcoal">Año de Intervención:</strong> <span class="text-stone-text">2025</span></p>
+                <p><strong class="font-semibold text-charcoal">Tipo:</strong> <span class="text-stone-text">Diseño luminico</span></p>
+              </div>
+            </div>
+
+            <!-- Gallery: 2 Photos from Pages 4 & 5 -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-7 photo-frame rounded-2xl aspect-[4/3] sm:aspect-auto sm:h-[430px]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85"
+                   data-lightbox-caption="Juleriaque - SHE — Fachada vidriada con trama metálica dorada e iluminación lineal (Pág. 4)">
+                <img
+                  src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/8A7667/F5F2EE?text=Juleriaque+-+SHE+Fachada';"
+                  alt="Fachada vidriada del local comercial Juleriaque - SHE con trama metálica dorada e iluminación lineal"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Fachada Comercial · SHE</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-5 photo-frame rounded-2xl aspect-[3/4] sm:aspect-auto sm:h-[430px]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Juleriaque - SHE — Interior con rieles de proyectores, líneas LED continuas y maniquíes (Pág. 5)">
+                <img
+                  src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/5A544F/F5F2EE?text=Juleriaque+-+SHE+Interior';"
+                  alt="Interior de local comercial con rieles de proyectores, líneas LED continuas y maniquíes"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Iluminación Interior</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROYECTO 2: 100 años del Colegio Marista (Páginas 6 y 7) -->
+      <article class="project-card max-w-7xl mx-auto px-4 sm:px-8 reveal" data-category="luminico">
+        <div class="bg-alabaster rounded-3xl p-6 sm:p-10 lg:p-12 shadow-editorial border hairline-border">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Gallery: 3 Night Photos from Pages 6 & 7 -->
+            <div class="lg:col-span-7 order-2 lg:order-1 grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-12 photo-frame rounded-2xl aspect-[16/9]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85"
+                   data-lightbox-caption="100 años del Colegio Marista — Fachada histórica iluminada con sistema DMX en tonos azul, violeta y blanco cálido (Pág. 6)">
+                <img
+                  src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1000x560/1A1918/F5F2EE?text=Colegio+Marista+100+Anos+DMX';"
+                  alt="Fachada histórica nocturna del Colegio Marista iluminada con sistema DMX en tonos azul y violeta"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Iluminación Arquitectónica DMX · Centenario</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-6 photo-frame rounded-2xl aspect-[4/3]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1548625361-58a9b86aa83b?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="100 años del Colegio Marista — Detalle de arcos, torres y paletas cromáticas conmemorativas (Pág. 7)">
+                <img
+                  src="https://images.unsplash.com/photo-1548625361-58a9b86aa83b?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x450/1A1918/F5F2EE?text=Detalle+Fachada+DMX';"
+                  alt="Vista nocturna de fachada histórica con iluminación violeta y azul"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Escena Nocturna Violeta / Azul</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-6 photo-frame rounded-2xl aspect-[4/3]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="100 años del Colegio Marista — Palmeras de ingreso y pórtico histórico iluminado (Pág. 7)">
+                <img
+                  src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x450/1A1918/F5F2EE?text=Ingreso+y+Palmeras';"
+                  alt="Palmeras de ingreso y fachada histórica iluminada en tonos cálidos y azules"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Pórtico de Ingreso y Paisajismo</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Info & Technical Ficha -->
+            <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs uppercase tracking-[0.25em] text-taupe font-semibold">Proyecto 02 · Diseño Lumínico</span>
+                  <svg class="w-12 h-10 text-charcoal/80 shrink-0" viewBox="0 0 120 110" fill="none">
+                    <text x="8" y="76" font-family="'Cormorant Garamond', serif" font-size="88" fill="currentColor">S</text>
+                    <text x="44" y="92" font-family="'Cormorant Garamond', serif" font-size="88" fill="currentColor">G</text>
+                    <rect x="4" y="45" width="112" height="14" fill="#F5F2EE"/>
+                    <text x="60" y="54" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.2" font-weight="600" letter-spacing="2.2" fill="currentColor">SANDRA GREGORIO</text>
+                  </svg>
+                </div>
+
+                <h3 class="font-serif text-3xl sm:text-4xl text-charcoal mb-6">100 años del Colegio Marista</h3>
+
+                <div class="space-y-4 text-charcoal/90 text-[15px] leading-relaxed mb-8">
+                  <p>
+                    Tuve el honor de diseñar y desarrollar el proyecto lumínico integral para la celebración del centenario de la institución.
+                  </p>
+                  <p>
+                    Para este proyecto, implementamos un sistema de control mediante consolas DMX, lo que permite automatizar y coordinar las luminarias con paletas de colores específicas para cada día conmemorativo.
+                  </p>
+                  <p class="font-medium text-charcoal">
+                    Tecnología y arquitectura unidas para dar vida a un siglo de trayectoria
+                  </p>
+                </div>
+              </div>
+
+              <!-- Ficha Técnica -->
+              <div class="bg-greige/60 rounded-2xl p-5 border hairline-border space-y-2 text-xs sm:text-sm">
+                <p><strong class="font-semibold text-charcoal">Ubicación:</strong> <span class="text-stone-text">Bv. Oroño 770 - Rosario</span></p>
+                <p><strong class="font-semibold text-charcoal">Año de Intervención:</strong> <span class="text-stone-text">2023</span></p>
+                <p><strong class="font-semibold text-charcoal">Tipo:</strong> <span class="text-stone-text">Diseño luminico</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROYECTO 3: Hotel Carlton - Buenos Aires. (Páginas 8 y 9) -->
+      <article class="project-card max-w-7xl mx-auto px-4 sm:px-8 reveal" data-category="luminico">
+        <div class="bg-alabaster rounded-3xl p-6 sm:p-10 lg:p-12 shadow-editorial border hairline-border">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Project Info & Technical Ficha -->
+            <div class="lg:col-span-5 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs uppercase tracking-[0.25em] text-taupe font-semibold">Proyecto 03 · Diseño Lumínico</span>
+                  <svg class="w-12 h-10 text-charcoal/80 shrink-0" viewBox="0 0 120 110" fill="none">
+                    <text x="8" y="76" font-family="'Cormorant Garamond', serif" font-size="88" fill="currentColor">S</text>
+                    <text x="44" y="92" font-family="'Cormorant Garamond', serif" font-size="88" fill="currentColor">G</text>
+                    <rect x="4" y="45" width="112" height="14" fill="#F5F2EE"/>
+                    <text x="60" y="54" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.2" font-weight="600" letter-spacing="2.2" fill="currentColor">SANDRA GREGORIO</text>
+                  </svg>
+                </div>
+
+                <h3 class="font-serif text-3xl sm:text-4xl text-charcoal mb-6">Hotel Carlton - Buenos Aires.</h3>
+
+                <div class="space-y-4 text-charcoal/90 text-[15px] leading-relaxed mb-8">
+                  <p>
+                    Reforma integral del desayunador del Hotel Carlton.
+                  </p>
+                  <p>
+                    Un trabajo en conjunto con el Estudio Haus de la ciudad de Rosario, en el cual estuve a cargo del desarrollo y diseño del proyecto lumínico.
+                  </p>
+                  <p>
+                    El objetivo principal fue diseñar una propuesta de iluminación general que lograra un ambiente claro, homogéneo y equilibrado.
+                  </p>
+                  <p class="font-medium text-charcoal">
+                    Potenciar la arquitectura a través de la luz.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Ficha Técnica -->
+              <div class="bg-greige/60 rounded-2xl p-5 border hairline-border space-y-2 text-xs sm:text-sm">
+                <p><strong class="font-semibold text-charcoal">Ubicación:</strong> <span class="text-stone-text">Libertad 1180 - Bs As</span></p>
+                <p><strong class="font-semibold text-charcoal">Año de Intervención:</strong> <span class="text-stone-text">2025</span></p>
+                <p><strong class="font-semibold text-charcoal">Tipo:</strong> <span class="text-stone-text">Diseño luminico</span></p>
+              </div>
+            </div>
+
+            <!-- Gallery: 3 Photos from Pages 8 & 9 -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-5 photo-frame rounded-2xl aspect-[3/4] sm:aspect-auto sm:h-[430px]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Hotel Carlton Buenos Aires — Fachada exterior del edificio (Pág. 8)">
+                <img
+                  src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/8A7667/F5F2EE?text=Hotel+Carlton+Fachada';"
+                  alt="Fachada exterior del Hotel Carlton en Buenos Aires"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Hotel Carlton · Exterior</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-7 flex flex-col gap-4 sm:h-[430px]">
+                <div class="photo-frame rounded-2xl flex-1 aspect-[16/10] sm:aspect-auto"
+                     data-lightbox-src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85"
+                     data-lightbox-caption="Hotel Carlton — Desayunador renovado en madera cálida, mesas de mármol, rieles lineales y luminarias colgantes (Pág. 9)">
+                  <img
+                    src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85"
+                    onerror="this.onerror=null;this.src='https://placehold.co/800x450/5A544F/F5F2EE?text=Desayunador+Vista+General';"
+                    alt="Vista interior del desayunador renovado en madera cálida, mesas de mármol, rieles lineales y luminarias colgantes"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="photo-overlay">
+                    <span class="text-alabaster text-xs">Desayunador · Vista General</span>
+                    <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                  </div>
+                </div>
+
+                <div class="photo-frame rounded-2xl flex-1 aspect-[16/10] sm:aspect-auto"
+                     data-lightbox-src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85"
+                     data-lightbox-caption="Hotel Carlton — Detalle de sector mesas y revestimiento en madera iluminado (Pág. 9)">
+                  <img
+                    src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85"
+                    onerror="this.onerror=null;this.src='https://placehold.co/800x450/8A7667/F5F2EE?text=Desayunador+Detalle';"
+                    alt="Detalle de mesas redondas, revestimiento en madera e iluminación en riel del desayunador"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="photo-overlay">
+                    <span class="text-alabaster text-xs">Sector Mesas e Iluminación</span>
+                    <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROYECTO 4: Programa de streaming - Comunidad Fan (Páginas 10 y 11) -->
+      <article class="project-card max-w-7xl mx-auto px-4 sm:px-8 reveal" data-category="luminico">
+        <div class="bg-alabaster rounded-3xl p-6 sm:p-10 lg:p-12 shadow-editorial border hairline-border">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Gallery: 4 Photos from Pages 10 & 11 -->
+            <div class="lg:col-span-7 order-2 lg:order-1 grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-12 photo-frame rounded-2xl aspect-[16/9]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=85"
+                   data-lightbox-caption="Programa de streaming Comunidad Fan — Transmisión en vivo sin parpadeo (flicker-free) (Pág. 10)">
+                <img
+                  src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1000x560/5A544F/F5F2EE?text=Comunidad+Fan+Transmision+en+Vivo';"
+                  alt="Captura de transmisión en vivo de Comunidad Fan con iluminación calibrada sin parpadeo"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Transmisión en Vivo · Calibración Hz Flicker-Free</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-4 photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=85"
+                   data-lightbox-caption="Comunidad Fan — Patio con banda en vivo y tubos LED verticales magenta/violeta (Pág. 11)">
+                <img
+                  src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/8A7667/F5F2EE?text=Escenario+Tubos+LED';"
+                  alt="Patio con banda en vivo y tubos LED verticales magenta y violeta"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Tubos LED Escénicos</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-4 photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=85"
+                   data-lightbox-caption="Comunidad Fan — Mesa de estudio y luminarias lineales negras suspendidas (Pág. 11)">
+                <img
+                  src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/5A544F/F5F2EE?text=Estudio+Streaming';"
+                  alt="Estudio de streaming con luminarias lineales negras suspendidas"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Estudio de Aire</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-4 photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=85"
+                   data-lightbox-caption="Comunidad Fan — Sala de control y operación técnica iluminada (Pág. 11)">
+                <img
+                  src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/8A7667/F5F2EE?text=Sala+de+Control';"
+                  alt="Sala de control y consola de audio con luminarias lineales suspendidas"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Control Técnico</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Info & Technical Ficha -->
+            <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs uppercase tracking-[0.25em] text-taupe font-semibold">Proyecto 04 · Diseño Lumínico</span>
+                  <svg class="w-12 h-10 text-charcoal/80 shrink-0" viewBox="0 0 120 110" fill="none">
+                    <text x="8" y="76" font-family="'Cormorant Garamond', serif" font-size="88" fill="currentColor">S</text>
+                    <text x="44" y="92" font-family="'Cormorant Garamond', serif" font-size="88" fill="currentColor">G</text>
+                    <rect x="4" y="45" width="112" height="14" fill="#F5F2EE"/>
+                    <text x="60" y="54" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.2" font-weight="600" letter-spacing="2.2" fill="currentColor">SANDRA GREGORIO</text>
+                  </svg>
+                </div>
+
+                <h3 class="font-serif text-3xl sm:text-4xl text-charcoal mb-6">Programa de streaming - Comunidad Fan</h3>
+
+                <div class="space-y-3.5 text-charcoal/90 text-[14.5px] sm:text-[15px] leading-relaxed mb-8">
+                  <p>
+                    El desafío técnico de este proyecto consistió en transformar el espacio de un programa de streaming en un estudio optimizado tanto para el confort del locutor como para la captura de video.
+                  </p>
+                  <p>
+                    El proceso comenzó con un relevamiento exhaustivo del lugar y una etapa de escucha activa para entender las necesidades del conductor y las problemáticas del espacio.
+                  </p>
+                  <p>
+                    El obstáculo principal fue el desfasaje de frecuencias entre los hercios (Hz) de las cámaras y la iluminación, lo que provocaba un parpadeo molesto en la filmación (flicker) al interactuar con las luminarias del estudio.
+                  </p>
+                  <p>
+                    Tras una rigurosa etapa de pruebas de campo, calibración y testeo de distintas configuraciones de iluminación, se logró el efecto estético deseado garantizando una luz óptima y homogénea.
+                  </p>
+                  <p>
+                    Se eliminó por completo el parpadeo visual, logrando un resultado final de alta fidelidad televisiva que eleva la calidad estética y técnica de cada transmisión.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Ficha Técnica -->
+              <div class="bg-greige/60 rounded-2xl p-5 border hairline-border space-y-2 text-xs sm:text-sm">
+                <p><strong class="font-semibold text-charcoal">Ubicación:</strong> <span class="text-stone-text">Italia 1352 - Rosario</span></p>
+                <p><strong class="font-semibold text-charcoal">Año de Intervención:</strong> <span class="text-stone-text">2025</span></p>
+                <p><strong class="font-semibold text-charcoal">Tipo:</strong> <span class="text-stone-text">Diseño luminico</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SECCIÓN II: DISEÑO DE INTERIORES — PERFIL LUCIANA COLLO (Pág. 12)  -->
+    <!-- ===================================================================== -->
+    <section id="diseno-interiores" class="relative py-16 sm:py-24 border-y hairline-border overflow-hidden bg-greige-light/50">
+      <!-- Accent Block #8A7667 matching PDF Page 12 -->
+      <div class="hidden lg:block absolute top-0 left-0 w-[38%] h-full bg-taupe/90 pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left: Luciana Collo B&W Balcony Portrait from Page 12 -->
+          <div class="lg:col-span-5 reveal">
+            <div class="photo-frame rounded-2xl shadow-editorial aspect-[3/4] max-w-md mx-auto lg:max-w-none"
+                 data-lightbox-src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=85"
+                 data-lightbox-caption="Luciana Collo — Diseñadora de Interiores (Pág. 12)">
+              <img
+                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/650x860/8A7667/F5F2EE?text=Luciana+Collo';"
+                alt="Retrato en blanco y negro de Luciana Collo sonriendo en el balcón con vista al río"
+                class="w-full h-full object-cover grayscale contrast-110"
+              />
+              <div class="photo-overlay">
+                <span class="text-alabaster text-xs tracking-wider uppercase">Luciana Collo</span>
+                <span class="text-alabaster/90 text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ver retrato</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Profile Card + Signature Logo Luciana Collo INTERIORISMO -->
+          <div class="lg:col-span-7 reveal" style="transition-delay: 120ms;">
+            <div class="bg-alabaster rounded-3xl p-7 sm:p-10 lg:p-12 shadow-editorial border hairline-border">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 mb-7 border-b hairline-border">
+                <div>
+                  <span class="text-xs uppercase tracking-[0.28em] text-taupe font-semibold block mb-1">Sección II</span>
+                  <h2 class="font-serif text-4xl sm:text-5xl text-charcoal leading-none">Diseño de Interiores</h2>
+                  <p class="font-serif italic text-xl sm:text-2xl text-stone-text mt-2">Acerca de mi...</p>
+                </div>
+
+                <!-- Signature SVG/Typographic Logo: Luciana Collo INTERIORISMO -->
+                <div class="shrink-0 text-left sm:text-right" aria-label="Logo Luciana Collo Interiorismo">
+                  <span class="font-script text-4xl sm:text-5xl text-charcoal block leading-none">Luciana Collo</span>
+                  <span class="text-[10px] uppercase tracking-[0.38em] text-stone-text font-medium block mt-1">I N T E R I O R I S M O</span>
+                </div>
+              </div>
+
+              <!-- Exact Bio Text from PDF Page 12 -->
+              <div class="space-y-4 text-charcoal/90 text-[15px] sm:text-base leading-relaxed">
+                <p class="font-medium text-charcoal">
+                  Hola, soy Luciana Collo, Diseñadora de Interiores con más de 15 años de experiencia en el desarrollo de proyectos residenciales, comerciales y mobiliario a medida.
+                </p>
+                <p>
+                  Mi enfoque combina funcionalidad, estética y escucha activa: diseño espacios que acompañan la vida cotidiana, que reflejan la identidad de quienes los habitan y que respondan a sus verdaderas necesidades.
+                </p>
+                <p>
+                  Trabajo de forma integral, acompañando a mis clientes desde la idea inicial hasta la concreción del proyecto, con atención a cada detalle y una mirada sensible y profesional.
+                </p>
+                <p>
+                  Disfruto especialmente diseñar muebles a medida, elegir materiales, pensar distribuciones y transformar espacios reales en lugares con alma.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. PROYECTOS DE DISEÑO DE INTERIORES (Páginas 13 a 25 del PDF)        -->
+    <!-- ===================================================================== -->
+    <div id="grupo-interiorismo" class="space-y-16 sm:space-y-24 py-12 sm:py-20">
+
+      <!-- PROYECTO 5: Proyecto Corporativo (Páginas 13 y 14) -->
+      <article class="project-card max-w-7xl mx-auto px-4 sm:px-8 reveal" data-category="interiorismo">
+        <div class="bg-alabaster rounded-3xl p-6 sm:p-10 lg:p-12 shadow-editorial border hairline-border">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Project Info & Technical Ficha -->
+            <div class="lg:col-span-5 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs uppercase tracking-[0.25em] text-taupe font-semibold">Proyecto 05 · Interiorismo Integral</span>
+                  <div class="text-right leading-none shrink-0">
+                    <span class="font-script text-2xl text-charcoal block">Luciana Collo</span>
+                    <span class="text-[7px] uppercase tracking-[0.3em] text-stone-text">Interiorismo</span>
+                  </div>
+                </div>
+
+                <h3 class="font-serif text-3xl sm:text-4xl text-charcoal mb-6">Proyecto Corporativo</h3>
+
+                <div class="space-y-4 text-charcoal/90 text-[15px] leading-relaxed mb-8">
+                  <p>
+                    Diseño integral de oficinas corporativas en Rosario.
+                  </p>
+                  <p>
+                    Se definió la nueva distribución del espacio, incorporando puestos operativos, salas de reunión, recepción, cocina-comedor y sanitarios.
+                  </p>
+                  <p>
+                    El proyecto incluyó el diseño de mobiliario a medida, selección de materiales, iluminación, cortinas, pisos y equipamiento general. También se llevó a cabo la dirección de obra, coordinación con talleres y seguimiento de cada etapa.
+                  </p>
+                  <p>
+                    La propuesta buscó generar un ambiente profesional y funcional, con una atmósfera cálida a través del uso de madera, hierro negro y tonos neutros.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Ficha Técnica -->
+              <div class="bg-greige/60 rounded-2xl p-5 border hairline-border space-y-2 text-xs sm:text-sm">
+                <p><strong class="font-semibold text-charcoal">Ubicación:</strong> <span class="text-stone-text">Puerto Norte, Rosario.</span></p>
+                <p><strong class="font-semibold text-charcoal">Año de Intervención:</strong> <span class="text-stone-text">2024.</span></p>
+                <p><strong class="font-semibold text-charcoal">Tipo:</strong> <span class="text-stone-text">Interiorismo Integral</span></p>
+              </div>
+            </div>
+
+            <!-- Gallery: 3 Photos from Pages 13 & 14 -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-12 photo-frame rounded-2xl aspect-[16/9]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85"
+                   data-lightbox-caption="Proyecto Corporativo Puerto Norte — Puestos operativos en madera clara con divisores negros y luminarias lineales suspendidas (Pág. 13)">
+                <img
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1000x560/8A7667/F5F2EE?text=Oficinas+Puerto+Norte';"
+                  alt="Vista general de puestos operativos en madera clara con divisores negros y luminarias lineales suspendidas"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Área Operativa · Puerto Norte</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-6 photo-frame rounded-2xl aspect-[4/3]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Proyecto Corporativo — Vista esquinera con ventanales panorámicos y divisores vidriados (Pág. 14)">
+                <img
+                  src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x450/5A544F/F5F2EE?text=Vista+Ventanales';"
+                  alt="Vista esquinera de oficinas con ventanales y carpintería negra"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Espacios Colaborativos</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-6 photo-frame rounded-2xl aspect-[4/3]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Proyecto Corporativo — Sala de reuniones con mesa negra, sillas curvas, luminarias circulares negras y revestimiento en madera nogal (Pág. 14)">
+                <img
+                  src="https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x450/1A1918/F5F2EE?text=Sala+de+Reuniones';"
+                  alt="Sala de reuniones con mesa negra, sillas curvas, luminarias circulares negras y revestimiento en madera nogal"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Sala de Reuniones</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROYECTO 6: Vivienda unifamiliar (Páginas 15, 16, 17, 18 y 19 — 11 Fotos) -->
+      <article class="project-card max-w-7xl mx-auto px-4 sm:px-8 reveal" data-category="interiorismo">
+        <div class="bg-alabaster rounded-3xl p-6 sm:p-10 lg:p-12 shadow-editorial border hairline-border">
+          <!-- Top Split: Narrative + Exterior & Main Suite -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-8">
+            <div class="lg:col-span-5 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs uppercase tracking-[0.25em] text-taupe font-semibold">Proyecto 06 · Interiorismo Integral</span>
+                  <div class="text-right leading-none shrink-0">
+                    <span class="font-script text-2xl text-charcoal block">Luciana Collo</span>
+                    <span class="text-[7px] uppercase tracking-[0.3em] text-stone-text">Interiorismo</span>
+                  </div>
+                </div>
+
+                <h3 class="font-serif text-3xl sm:text-4xl text-charcoal mb-6">Vivienda unifamiliar</h3>
+
+                <div class="space-y-3.5 text-charcoal/90 text-[14.5px] sm:text-[15px] leading-relaxed mb-8">
+                  <p>
+                    Fui convocada durante el proceso de obra para desarrollar el diseño interior completo de esta vivienda. La propuesta abarcó todos los espacios de la casa: living, comedor, dormitorios infantiles, habitación del bebé, suite principal, suite de huéspedes, cada uno con sus respectivos baños.
+                  </p>
+                  <p>
+                    También se diseñaron espacios con funciones específicas como el playroom, transformado en sala de cine, la oficina y una cava para la colección personal de vinos.
+                  </p>
+                  <p>
+                    El concepto general combinó calidez y modernidad, con un estilo minimalista trabajado a partir de tonos tierra y una paleta de beiges en distintas intensidades.
+                  </p>
+                  <p>
+                    La selección de materiales, mobiliario, iluminación y detalles decorativos fue pensada para generar una atmósfera armónica, funcional y personalizada para cada ambiente.
+                  </p>
+                  <p>
+                    El trabajo incluyó además la dirección de obra, coordinación con talleres y gremios, y el seguimiento de cada etapa del proceso, asegurando la correcta ejecución de la propuesta.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Ficha Técnica -->
+              <div class="bg-greige/60 rounded-2xl p-5 border hairline-border space-y-2 text-xs sm:text-sm">
+                <p><strong class="font-semibold text-charcoal">Ubicación:</strong> <span class="text-stone-text">Club de Campo, Ibarlucea.</span></p>
+                <p><strong class="font-semibold text-charcoal">Año de Intervención:</strong> <span class="text-stone-text">2023 - 2024.</span></p>
+                <p><strong class="font-semibold text-charcoal">Tipo:</strong> <span class="text-stone-text">Interiorismo Integral</span></p>
+              </div>
+            </div>
+
+            <!-- Right Top: Exterior Photo (Page 15) + Suite & Dressing Room (Page 16) -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <!-- Photo 1: Fachada exterior (Pág. 15) -->
+              <div class="sm:col-span-12 photo-frame rounded-2xl aspect-[16/9]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85"
+                   data-lightbox-caption="Vivienda unifamiliar Ibarlucea — Fachada exterior de la residencia (Pág. 15)">
+                <img
+                  src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1000x560/8A7667/F5F2EE?text=Vivienda+Unifamiliar+Ibarlucea';"
+                  alt="Fachada exterior de vivienda unifamiliar en Club de Campo, Ibarlucea"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Fachada Exterior · Club de Campo, Ibarlucea</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <!-- Photo 2: Suite principal (Pág. 16) -->
+              <div class="sm:col-span-4 photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=85"
+                   data-lightbox-caption="Vivienda unifamiliar — Suite principal con respaldo entelado vertical y veladores colgantes (Pág. 16)">
+                <img
+                  src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/D8D2CC/1A1918?text=Suite+Principal';"
+                  alt="Suite principal con respaldo entelado vertical en tonos beige"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Suite Principal</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <!-- Photo 3: Vestidor isla central (Pág. 16) -->
+              <div class="sm:col-span-4 photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=85"
+                   data-lightbox-caption="Vivienda unifamiliar — Vestidor a medida en madera con isla central vitrina (Pág. 16)">
+                <img
+                  src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/8A7667/F5F2EE?text=Vestidor+Isla';"
+                  alt="Vestidor a medida con isla central e iluminación"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Vestidor · Isla Central</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <!-- Photo 4: Vestidor iluminación LED interior (Pág. 16) -->
+              <div class="sm:col-span-4 photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=85"
+                   data-lightbox-caption="Vivienda unifamiliar — Módulo de vestidor con iluminación LED cálida interior (Pág. 16)">
+                <img
+                  src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/5A544F/F5F2EE?text=Vestidor+LED';"
+                  alt="Detalle de vestidor a medida con iluminación LED interior"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Vestidor · Detalle LED</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Full-Width Architectural Photo Grid (Pages 17, 18 & 19 — Remaining 7 Photos) -->
+          <div class="pt-6 border-t hairline-border">
+            <p class="text-xs uppercase tracking-[0.25em] text-stone-text mb-4">Recorrido por ambientes · Comedor, Estar, Dormitorios, Cava, Oficina y Sala de Cine</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-4">
+              <!-- Photo 5: Comedor principal (Pág. 17) -->
+              <div class="photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Vivienda unifamiliar — Comedor principal con mesa de madera y lámpara tejida (Pág. 17)">
+                <img
+                  src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/450x600/8A7667/F5F2EE?text=Comedor+Principal';"
+                  alt="Comedor principal con mesa de madera y lámpara tejida"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-[11px]">Comedor</span>
+                </div>
+              </div>
+
+              <!-- Photo 6: Estar con sillón modular beige (Pág. 17) -->
+              <div class="photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Vivienda unifamiliar — Estar con sillón modular beige y mesas bajas orgánicas de madera (Pág. 17)">
+                <img
+                  src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/450x600/D8D2CC/1A1918?text=Living+Estar';"
+                  alt="Estar con sillón modular beige y mesas orgánicas"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-[11px]">Living Estar</span>
+                </div>
+              </div>
+
+              <!-- Photo 7: Mueble de TV con molduras (Pág. 17) -->
+              <div class="photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Vivienda unifamiliar — Sector TV con molduras en pared, sillones esterillados y mueble bajo (Pág. 17)">
+                <img
+                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/450x600/5A544F/F5F2EE?text=Sector+TV';"
+                  alt="Mueble de TV con molduras y sillones en tonos neutros"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-[11px]">Sector TV</span>
+                </div>
+              </div>
+
+              <!-- Photo 8: Dormitorio juvenil/infantil con mural botánico (Pág. 18) -->
+              <div class="photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Vivienda unifamiliar — Dormitorio juvenil/infantil con mural botánico en tonos rosa/terracota y escritorio integrado (Pág. 18)">
+                <img
+                  src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/450x600/8A7667/F5F2EE?text=Dormitorio+Mural';"
+                  alt="Dormitorio juvenil e infantil con mural botánico en tonos rosa y terracota y escritorio integrado"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-[11px]">Dormitorio</span>
+                </div>
+              </div>
+
+              <!-- Photo 9: Cava de vinos iluminada en madera y mármol (Pág. 19) -->
+              <div class="photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1584225064785-c62a8b43d148?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Vivienda unifamiliar — Cava de vinos iluminada a medida en madera y mesada de mármol (Pág. 19)">
+                <img
+                  src="https://images.unsplash.com/photo-1584225064785-c62a8b43d148?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/450x600/5A544F/F5F2EE?text=Cava+de+Vinos';"
+                  alt="Cava de vinos iluminada en madera y mármol"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-[11px]">Cava de Vinos</span>
+                </div>
+              </div>
+
+              <!-- Photo 10: Escritorio/oficina con techo de madera a dos aguas (Pág. 19) -->
+              <div class="photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Vivienda unifamiliar — Oficina y escritorio a medida con techo de madera a dos aguas (Pág. 19)">
+                <img
+                  src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/450x600/8A7667/F5F2EE?text=Oficina+Madera';"
+                  alt="Escritorio y oficina con techo de madera a dos aguas"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-[11px]">Oficina</span>
+                </div>
+              </div>
+
+              <!-- Photo 11: Playroom / sala de cine con proyector y mural ilustrado (Pág. 19) -->
+              <div class="photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Vivienda unifamiliar — Playroom transformado en sala de cine con proyector y mural ilustrado (Pág. 19)">
+                <img
+                  src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/450x600/1A1918/F5F2EE?text=Playroom+Cine';"
+                  alt="Playroom y sala de cine con proyector y mural ilustrado"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-[11px]">Sala de Cine</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROYECTO 7: Dormitorio Principal (Páginas 20 y 21 — 4 Fotos) -->
+      <article class="project-card max-w-7xl mx-auto px-4 sm:px-8 reveal" data-category="interiorismo">
+        <div class="bg-alabaster rounded-3xl p-6 sm:p-10 lg:p-12 shadow-editorial border hairline-border">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Gallery: 4 Photos from Pages 20 & 21 -->
+            <div class="lg:col-span-7 order-2 lg:order-1 grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-6 photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Dormitorio Principal — Vista general con panel varillado blanco retroiluminado con LED cálido sobre respaldo en madera oscura (Pág. 20)">
+                <img
+                  src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/8A7667/F5F2EE?text=Dormitorio+Principal';"
+                  alt="Dormitorio principal con panel varillado blanco retroiluminado con LED cálido sobre respaldo en madera oscura"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Vista General · Respaldo Doble</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
+                <div class="col-span-2 photo-frame rounded-2xl aspect-[16/10]"
+                     data-lightbox-src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=85"
+                     data-lightbox-caption="Dormitorio Principal — Detalle de iluminación LED cálida oculta tras panel varillado (Pág. 21)">
+                  <img
+                    src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=85"
+                    onerror="this.onerror=null;this.src='https://placehold.co/800x500/5A544F/F5F2EE?text=Detalle+Respaldo+LED';"
+                    alt="Detalle de iluminación LED cálida en respaldo de cama"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="photo-overlay">
+                    <span class="text-alabaster text-xs">Iluminación Indirecta</span>
+                  </div>
+                </div>
+
+                <div class="photo-frame rounded-2xl aspect-[3/4]"
+                     data-lightbox-src="https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?auto=format&fit=crop&w=700&q=85"
+                     data-lightbox-caption="Dormitorio Principal — Mesa de luz laqueada en beige y velador plateado (Pág. 21)">
+                  <img
+                    src="https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?auto=format&fit=crop&w=700&q=85"
+                    onerror="this.onerror=null;this.src='https://placehold.co/450x600/D8D2CC/1A1918?text=Mesa+de+Luz';"
+                    alt="Mesa de luz laqueada en beige y velador plateado"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="photo-overlay">
+                    <span class="text-alabaster text-[11px]">Detalle Mesa</span>
+                  </div>
+                </div>
+
+                <div class="photo-frame rounded-2xl aspect-[3/4]"
+                     data-lightbox-src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=85"
+                     data-lightbox-caption="Dormitorio Principal — Textiles en gamas beige y placar espejado (Pág. 21)">
+                  <img
+                    src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=85"
+                    onerror="this.onerror=null;this.src='https://placehold.co/450x600/8A7667/F5F2EE?text=Textiles+y+Espejo';"
+                    alt="Textiles en gamas beige y espejo lateral"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="photo-overlay">
+                    <span class="text-alabaster text-[11px]">Paleta Cálida</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Info & Technical Ficha -->
+            <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs uppercase tracking-[0.25em] text-taupe font-semibold">Proyecto 07 · Interiorismo Integral</span>
+                  <div class="text-right leading-none shrink-0">
+                    <span class="font-script text-2xl text-charcoal block">Luciana Collo</span>
+                    <span class="text-[7px] uppercase tracking-[0.3em] text-stone-text">Interiorismo</span>
+                  </div>
+                </div>
+
+                <h3 class="font-serif text-3xl sm:text-4xl text-charcoal mb-6">Dormitorio Principal</h3>
+
+                <div class="space-y-4 text-charcoal/90 text-[15px] leading-relaxed mb-8">
+                  <p>
+                    Este proyecto consistió en la intervención completa de un dormitorio matrimonial, con el objetivo de renovar el espacio sin realizar obra gruesa.
+                  </p>
+                  <p>
+                    Se definió una nueva propuesta cromática con tonos cálidos y neutros, utilizando maderas oscuras, laqueados en beige y textiles en distintas gamas de ese mismo color.
+                  </p>
+                  <p>
+                    Se reemplazó la iluminación y se diseñó un respaldo de cama doble: el panel posterior, de mayor tamaño, permitió ocultar un equipo de aire acondicionado en desuso sin necesidad de demoler, aportando una solución funcional y estética al mismo tiempo.
+                  </p>
+                  <p>
+                    El resultado fue un dormitorio cálido, sereno y contemporáneo, con una atmósfera acogedora y equilibrada
+                  </p>
+                </div>
+              </div>
+
+              <!-- Ficha Técnica -->
+              <div class="bg-greige/60 rounded-2xl p-5 border hairline-border space-y-2 text-xs sm:text-sm">
+                <p><strong class="font-semibold text-charcoal">Ubicación:</strong> <span class="text-stone-text">Rosario centro, Rosario.</span></p>
+                <p><strong class="font-semibold text-charcoal">Año de Intervención:</strong> <span class="text-stone-text">2023.</span></p>
+                <p><strong class="font-semibold text-charcoal">Tipo:</strong> <span class="text-stone-text">Interiorismo Integral</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROYECTO 8: Mueble funcional para Bajoescalera (Páginas 22 y 23 — 4 Fotos) -->
+      <article class="project-card max-w-7xl mx-auto px-4 sm:px-8 reveal" data-category="interiorismo">
+        <div class="bg-alabaster rounded-3xl p-6 sm:p-10 lg:p-12 shadow-editorial border hairline-border">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Project Info & Technical Ficha -->
+            <div class="lg:col-span-5 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs uppercase tracking-[0.25em] text-taupe font-semibold">Proyecto 08 · Mobiliario a Medida</span>
+                  <div class="text-right leading-none shrink-0">
+                    <span class="font-script text-2xl text-charcoal block">Luciana Collo</span>
+                    <span class="text-[7px] uppercase tracking-[0.3em] text-stone-text">Interiorismo</span>
+                  </div>
+                </div>
+
+                <h3 class="font-serif text-3xl sm:text-4xl text-charcoal mb-6">Mueble funcional para Bajoescalera</h3>
+
+                <div class="space-y-4 text-charcoal/90 text-[15px] leading-relaxed mb-8">
+                  <p>
+                    En este proyecto se diseñó un mueble a medida para optimizar el espacio de un bajoescalera, combinando funciones de guardado y uso cotidiano con un sector de exhibición y disfrute.
+                  </p>
+                  <p>
+                    El diseño contempló dos áreas bien diferenciadas: por un lado, un módulo de guardado cerrado para ropa y útiles escolares, pensado para el uso diario de la familia; y por otro, un espacio de adultos que integra una cava, una zona para cafetera, superficie de apoyo y estantes abiertos para exhibir la colección de vinos.
+                  </p>
+                  <p>
+                    La propuesta se resolvió con un diseño limpio, utilizando melaminas símil madera, detalles en vidrio humo con marcos negros e iluminación LED. Así se logró un mueble funcional y estético que aprovecha de manera inteligente un rincón de la casa que suele estar subutilizado.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Ficha Técnica -->
+              <div class="bg-greige/60 rounded-2xl p-5 border hairline-border space-y-2 text-xs sm:text-sm">
+                <p><strong class="font-semibold text-charcoal">Ubicación:</strong> <span class="text-stone-text">Rosario centro, Rosario.</span></p>
+                <p><strong class="font-semibold text-charcoal">Año de Intervención:</strong> <span class="text-stone-text">2023.</span></p>
+                <p><strong class="font-semibold text-charcoal">Tipo:</strong> <span class="text-stone-text">Interiorismo Integral</span></p>
+              </div>
+            </div>
+
+            <!-- Gallery: 4 Photos from Pages 22 & 23 -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-6 photo-frame rounded-2xl aspect-[3/4]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Mueble funcional para Bajoescalera — Vista frontal en melamina símil madera con baranda de hierro negro, cava climatizada y vitrina (Pág. 22)">
+                <img
+                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/8A7667/F5F2EE?text=Mueble+Bajoescalera';"
+                  alt="Vista frontal de mueble a medida bajo escalera con cava climatizada y nicho cafetera"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Vista Frontal · Bajoescalera</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
+                <div class="photo-frame rounded-2xl aspect-[3/4]"
+                     data-lightbox-src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=85"
+                     data-lightbox-caption="Bajoescalera — Módulo extraíble de guardado abierto para uso cotidiano (Pág. 23)">
+                  <img
+                    src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=85"
+                    onerror="this.onerror=null;this.src='https://placehold.co/450x600/5A544F/F5F2EE?text=Modulo+Extraible';"
+                    alt="Módulo extraíble de guardado abierto bajo escalera"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="photo-overlay">
+                    <span class="text-alabaster text-[11px]">Módulo Extraíble</span>
+                  </div>
+                </div>
+
+                <div class="photo-frame rounded-2xl aspect-[3/4]"
+                     data-lightbox-src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=700&q=85"
+                     data-lightbox-caption="Bajoescalera — Sector bar, cafetera y vitrina en vidrio humo con marco negro e iluminación LED (Pág. 23)">
+                  <img
+                    src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=700&q=85"
+                    onerror="this.onerror=null;this.src='https://placehold.co/450x600/8A7667/F5F2EE?text=Sector+Bar+LED';"
+                    alt="Sector bar y cafetera iluminado con LED y vitrina de vidrio humo"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="photo-overlay">
+                    <span class="text-alabaster text-[11px]">Sector Bar & LED</span>
+                  </div>
+                </div>
+
+                <div class="col-span-2 photo-frame rounded-2xl aspect-[16/10]"
+                     data-lightbox-src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85"
+                     data-lightbox-caption="Bajoescalera — Integración con baranda de hierro negro y escalera (Pág. 23)">
+                  <img
+                    src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85"
+                    onerror="this.onerror=null;this.src='https://placehold.co/800x500/D8D2CC/1A1918?text=Integracion+Arquitectonica';"
+                    alt="Integración del mueble bajoescalera con la estructura de escalera"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="photo-overlay">
+                    <span class="text-alabaster text-xs">Integración Arquitectónica</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROYECTO 9: Diseño Remoto de dormitorio juvenil (Páginas 24 y 25 — 3 Renders 3D) -->
+      <article class="project-card max-w-7xl mx-auto px-4 sm:px-8 reveal" data-category="interiorismo">
+        <div class="bg-alabaster rounded-3xl p-6 sm:p-10 lg:p-12 shadow-editorial border hairline-border">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Gallery: 3 Renders from Pages 24 & 25 -->
+            <div class="lg:col-span-7 order-2 lg:order-1 grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-12 photo-frame rounded-2xl aspect-[16/10]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1200&q=85"
+                   data-lightbox-caption="Diseño Remoto de dormitorio juvenil — Camas gemelas con respaldo en madera oscura, detalles en cuero marrón y mural mapamundi (Pág. 24)">
+                <img
+                  src="https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1200&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1000x625/5A544F/F5F2EE?text=Render+3D+Dormitorio+Juvenil';"
+                  alt="Render 3D de dormitorio juvenil compartido con camas gemelas, cuero marrón y mural de mapamundi"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Render 3D · Sector Descanso y Mural Mapamundi</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-6 photo-frame rounded-2xl aspect-[4/3]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Diseño Remoto de dormitorio juvenil — Placard integrado con escritorio, estantes de hierro negro e iluminación LED (Pág. 25)">
+                <img
+                  src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x450/8A7667/F5F2EE?text=Placard+y+Escritorio';"
+                  alt="Render 3D de placard integrado con escritorio y estantes de hierro negro e iluminación LED"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Placard + Escritorio Integrado</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-6 photo-frame rounded-2xl aspect-[4/3]"
+                   data-lightbox-src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=900&q=85"
+                   data-lightbox-caption="Diseño Remoto de dormitorio juvenil — Cortinado doble de voile y blackout oscuro con banco recibidor (Pág. 25)">
+                <img
+                  src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x450/5A544F/F5F2EE?text=Cortinado+Doble+Blackout';"
+                  alt="Render 3D con cortinado doble de voile y blackout oscuro y banco recibidor"
+                  class="w-full h-full object-cover"
+                />
+                <div class="photo-overlay">
+                  <span class="text-alabaster text-xs">Cortinado Doble & Banco</span>
+                  <span class="text-alabaster text-[11px] bg-charcoal/60 px-2.5 py-1 rounded-full">Ampliar</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Info & Technical Ficha -->
+            <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class="text-xs uppercase tracking-[0.25em] text-taupe font-semibold">Proyecto 09 · Diseño 100% Online</span>
+                  <div class="text-right leading-none shrink-0">
+                    <span class="font-script text-2xl text-charcoal block">Luciana Collo</span>
+                    <span class="text-[7px] uppercase tracking-[0.3em] text-stone-text">Interiorismo</span>
+                  </div>
+                </div>
+
+                <h3 class="font-serif text-3xl sm:text-4xl text-charcoal mb-6">Diseño Remoto de dormitorio juvenil</h3>
+
+                <div class="space-y-4 text-charcoal/90 text-[15px] leading-relaxed mb-8">
+                  <p>
+                    Este proyecto fue desarrollado de manera 100% online, e incluyó la elaboración de planos y renders para un dormitorio compartido por dos hermanos. El desafío fue resolver un espacio funcional, atractivo y bien organizado, sin intervención presencial en obra.
+                  </p>
+                  <p>
+                    Se diseñó un mueble a medida que integra el placard con el escritorio, generando una estructura de guardado irregular pero armoniosa, adaptada a las necesidades de ambos usuarios. Se utilizaron melaminas símil madera en tonos oscuros, hierro negro, detalles en cuero marrón y un empapelado con diseño de mapamundi que aporta carácter y personalidad al ambiente.
+                  </p>
+                  <p>
+                    Dado que el dormitorio no contaba con sistema de oscurecimiento, se optó por un cortinado doble, combinando voile y tela blackout oscura para mejorar el control de luz natural.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Ficha Técnica -->
+              <div class="bg-greige/60 rounded-2xl p-5 border hairline-border space-y-2 text-xs sm:text-sm">
+                <p><strong class="font-semibold text-charcoal">Ubicación:</strong> <span class="text-stone-text">Rosario centro, Rosario.</span></p>
+                <p><strong class="font-semibold text-charcoal">Año de Intervención:</strong> <span class="text-stone-text">2023.</span></p>
+                <p><strong class="font-semibold text-charcoal">Tipo:</strong> <span class="text-stone-text">Interiorismo Integral</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 7. CIERRE Y CONTACTO (Página 26 del PDF)                              -->
+    <!-- ===================================================================== -->
+    <footer id="contacto" class="bg-greige border-t hairline-border pt-16 sm:pt-24 pb-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8">
+        <!-- Dual Brand Signatures Header (Page 26) -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-10 sm:gap-16 pb-12 mb-12 border-b hairline-border reveal">
+          <!-- Luciana Collo Signature -->
+          <div class="text-center">
+            <span class="font-script text-5xl sm:text-6xl text-charcoal block leading-none">Luciana Collo</span>
+            <span class="text-[11px] uppercase tracking-[0.42em] text-charcoal/80 font-medium block mt-2">I N T E R I O R I S M O</span>
+          </div>
+
+          <span class="hidden sm:block h-20 w-px bg-charcoal/20"></span>
+
+          <!-- SG Sandra Gregorio Monogram -->
+          <div class="flex justify-center">
+            <svg class="w-40 h-32 text-charcoal" viewBox="0 0 180 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="12" y="106" font-family="'Cormorant Garamond', Georgia, serif" font-size="122" font-weight="400" fill="currentColor">S</text>
+              <text x="64" y="130" font-family="'Cormorant Garamond', Georgia, serif" font-size="122" font-weight="400" fill="currentColor">G</text>
+              <rect x="4" y="64" width="172" height="19" fill="#D8D2CC"/>
+              <text x="90" y="77" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.2" font-weight="600" letter-spacing="3.2" fill="currentColor">SANDRA GREGORIO</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Closing Editorial Letter (Exact Text from Page 26) -->
+        <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+          <h2 class="font-serif text-3xl sm:text-5xl text-charcoal mb-8">
+            Gracias por recorrer nuestro trabajo
+          </h2>
+
+          <div class="space-y-4 text-charcoal/90 text-[15px] sm:text-base leading-relaxed text-left sm:text-center">
+            <p>
+              Cada uno de estos proyectos refleja nuestra forma de entender el diseño interior y luminico: consideramos que es una herramienta para mejorar la vida cotidiana, resolver necesidades reales y crear espacios que acompañen a quienes los van a habitar.
+            </p>
+            <p>
+              Trabajamos de manera integral, involucrándonos en cada etapa del proceso -desde las ideas iniciales hasta los últimos detalles- con una mirada técnica, sensible y colaborativa. Nos interesa construir vínculos profesionales sólidos, basados en la confianza, la claridad y la calidad del trabajo compartido.
+            </p>
+            <p>
+              Estamos abiertas a nuevas oportunidades de colaboración con constructoras, estudios o desarrolladoras que valoren el diseño como parte clave de sus proyectos.
+            </p>
+            <p>
+              Pueden contactarnos para conocer más sobre nuestra metodología de trabajo o para conversar sobre cómo podríamos sumarle valor a su equipo.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t hairline-border text-charcoal font-serif italic text-xl sm:text-2xl space-y-1">
+            <p class="not-italic font-sans text-xs uppercase tracking-[0.25em] text-stone-text mb-2">Atentamente.</p>
+            <p>Luciana Collo - Diseñadora de Interiores.</p>
+            <p>Sandra Gregorio - Diseñadora Lumínica.</p>
+          </div>
+        </div>
+
+        <!-- Individual Contact Cards (Luciana Collo & Sandra Gregorio) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 reveal">
+          <!-- Card 1: Luciana Collo — INTERIORISMO -->
+          <div class="bg-alabaster rounded-3xl p-7 sm:p-9 shadow-editorial border hairline-border flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 pb-5 mb-6 border-b hairline-border">
+                <div>
+                  <span class="font-script text-4xl text-charcoal block leading-none">Luciana Collo</span>
+                  <span class="text-[10px] uppercase tracking-[0.34em] text-taupe font-semibold block mt-1.5">INTERIORISMO</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-greige text-[11px] text-charcoal font-medium">Diseño de Interiores</span>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-charcoal/90">
+                <li class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-greige flex items-center justify-center text-taupe shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  </span>
+                  <a href="mailto:lucianacollolc@gmail.com" class="hover:text-taupe transition-colors break-all">lucianacollolc@gmail.com</a>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-greige flex items-center justify-center text-taupe shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  </span>
+                  <a href="https://wa.me/5493416443571" target="_blank" rel="noopener noreferrer" class="hover:text-taupe transition-colors">+54 9 341 644 3571</a>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-greige flex items-center justify-center text-taupe shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  </span>
+                  <span>Rosario, Santa Fe, Argentina</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-greige flex items-center justify-center text-taupe shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" stroke-width="1.8"/><path stroke-width="1.8" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2" stroke-linecap="round"/></svg>
+                  </span>
+                  <a href="https://instagram.com/dis.lucianacollo" target="_blank" rel="noopener noreferrer" class="hover:text-taupe transition-colors">IG: @dis.lucianacollo</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t hairline-border flex flex-wrap gap-2.5">
+              <a href="https://wa.me/5493416443571?text=Hola%20Luciana,%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20consultar%20por%20un%20proyecto%20de%20interiorismo."
+                 target="_blank" rel="noopener noreferrer"
+                 class="flex-1 text-center px-4 py-3 rounded-xl bg-taupe text-alabaster text-xs uppercase tracking-[0.16em] font-medium hover:bg-taupe-dark transition-colors">
+                WhatsApp
+              </a>
+              <a href="mailto:lucianacollolc@gmail.com"
+                 class="px-4 py-3 rounded-xl border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.16em] font-medium hover:bg-greige transition-colors">
+                Email
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: Sandra Gregorio — Diseño Lumínico -->
+          <div class="bg-alabaster rounded-3xl p-7 sm:p-9 shadow-editorial border hairline-border flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 pb-5 mb-6 border-b hairline-border">
+                <div class="flex items-center gap-3">
+                  <svg class="w-14 h-12 text-charcoal shrink-0" viewBox="0 0 120 110" fill="none">
+                    <text x="8" y="76" font-family="'Cormorant Garamond', serif" font-size="88" fill="currentColor">S</text>
+                    <text x="44" y="92" font-family="'Cormorant Garamond', serif" font-size="88" fill="currentColor">G</text>
+                    <rect x="4" y="45" width="112" height="14" fill="#F5F2EE"/>
+                    <text x="60" y="54" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.2" font-weight="600" letter-spacing="2.2" fill="currentColor">SANDRA GREGORIO</text>
+                  </svg>
+                  <div>
+                    <span class="font-serif text-2xl text-charcoal block leading-tight">Sandra Gregorio</span>
+                    <span class="text-[10px] uppercase tracking-[0.28em] text-taupe font-semibold block mt-0.5">DISEÑO LUMÍNICO</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-greige text-[11px] text-charcoal font-medium">Luminotecnia</span>
+              </div>
+
+              <ul class="space-y-3.5 text-sm text-charcoal/90">
+                <li class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-greige flex items-center justify-center text-taupe shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  </span>
+                  <a href="mailto:sandragregorio86@gmail.com" class="hover:text-taupe transition-colors break-all">sandragregorio86@gmail.com</a>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-greige flex items-center justify-center text-taupe shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  </span>
+                  <a href="https://wa.me/5493416749389" target="_blank" rel="noopener noreferrer" class="hover:text-taupe transition-colors">+54 9 341 674 9389</a>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-greige flex items-center justify-center text-taupe shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  </span>
+                  <span>Rosario, Santa Fe, Argentina</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-greige flex items-center justify-center text-taupe shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" stroke-width="1.8"/><path stroke-width="1.8" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2" stroke-linecap="round"/></svg>
+                  </span>
+                  <a href="https://instagram.com/sandragregoriodiseno" target="_blank" rel="noopener noreferrer" class="hover:text-taupe transition-colors">IG: @sandragregoriodiseno</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 pt-5 border-t hairline-border flex flex-wrap gap-2.5">
+              <a href="https://wa.me/5493416749389?text=Hola%20Sandra,%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20consultar%20por%20un%20proyecto%20de%20dise%C3%B1o%20lum%C3%ADnico."
+                 target="_blank" rel="noopener noreferrer"
+                 class="flex-1 text-center px-4 py-3 rounded-xl bg-taupe text-alabaster text-xs uppercase tracking-[0.16em] font-medium hover:bg-taupe-dark transition-colors">
+                WhatsApp
+              </a>
+              <a href="mailto:sandragregorio86@gmail.com"
+                 class="px-4 py-3 rounded-xl border border-charcoal/25 text-charcoal text-xs uppercase tracking-[0.16em] font-medium hover:bg-greige transition-colors">
+                Email
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Copyright Bar -->
+        <div class="mt-14 pt-8 border-t hairline-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-text">
+          <p>© 2025–2026 Luciana Collo Interiorismo & Sandra Gregorio Diseño Lumínico. Todos los derechos reservados.</p>
+          <p class="uppercase tracking-[0.2em]">Rosario · Santa Fe · Argentina</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FULLSCREEN LIGHTBOX MODAL (High-Res Gallery Viewer)                   -->
+  <!-- ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-charcoal/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Visor de fotografía en alta resolución">
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between text-alabaster">
+      <span id="lightbox-counter" class="text-xs uppercase tracking-[0.25em] text-alabaster/75">1 / 32</span>
+      <button id="lightbox-close" type="button" class="p-2.5 rounded-full bg-alabaster/10 hover:bg-alabaster/20 text-alabaster transition-colors" aria-label="Cerrar visor">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Center Image & Prev/Next Controls -->
+    <div class="relative flex-1 flex items-center justify-center my-4 overflow-hidden">
+      <button id="lightbox-prev" type="button" class="absolute left-1 sm:left-4 z-10 p-3 rounded-full bg-alabaster/15 hover:bg-taupe text-alabaster transition-colors" aria-label="Imagen anterior">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <img id="lightbox-img" src="" alt="" class="max-h-[76vh] max-w-[88vw] object-contain rounded-xl shadow-2xl transition-opacity duration-300" />
+
+      <button id="lightbox-next" type="button" class="absolute right-1 sm:right-4 z-10 p-3 rounded-full bg-alabaster/15 hover:bg-taupe text-alabaster transition-colors" aria-label="Imagen siguiente">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bottom Caption -->
+    <div class="text-center max-w-3xl mx-auto">
+      <p id="lightbox-caption" class="font-serif italic text-lg sm:text-xl text-alabaster/95"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: Navigation, Project Filtering, Scroll Reveal & Lightbox   -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Drawer
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (forceClose || !isHidden) {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        } else {
+          mobileMenu.classList.remove('hidden');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+        }
+      }
+
+      mobileBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 2. Scroll Reveal Animation via IntersectionObserver
+      const revealElements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => observer.observe(el));
+
+      // 3. Interactive Project Discipline Filter (Preserving Editorial Flow)
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+      const grupoLuminico = document.getElementById('grupo-luminico');
+      const grupoInteriorismo = document.getElementById('grupo-interiorismo');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          // Update active button styles
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-charcoal', 'text-alabaster', 'shadow-card');
+            b.classList.add('bg-alabaster', 'text-charcoal');
+          });
+          btn.classList.remove('bg-alabaster', 'text-charcoal');
+          btn.classList.add('bg-charcoal', 'text-alabaster', 'shadow-card');
+
+          // Show/Hide project cards smoothly
+          projectCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+              setTimeout(() => card.classList.add('visible'), 20);
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          // Adjust group spacing containers cleanly
+          if (filter === 'luminico') {
+            grupoLuminico.classList.remove('hidden');
+            grupoInteriorismo.classList.add('hidden');
+          } else if (filter === 'interiorismo') {
+            grupoLuminico.classList.add('hidden');
+            grupoInteriorismo.classList.remove('hidden');
+          } else {
+            grupoLuminico.classList.remove('hidden');
+            grupoInteriorismo.classList.remove('hidden');
+          }
+        });
+      });
+
+      // 4. Fullscreen Lightbox Gallery Modal
+      const photoFrames = Array.from(document.querySelectorAll('.photo-frame'));
+      const modal = document.getElementById('lightbox-modal');
+      const modalImg = document.getElementById('lightbox-img');
+      const modalCaption = document.getElementById('lightbox-caption');
+      const modalCounter = document.getElementById('lightbox-counter');
+      const btnClose = document.getElementById('lightbox-close');
+      const btnPrev = document.getElementById('lightbox-prev');
+      const btnNext = document.getElementById('lightbox-next');
+
+      let currentIndex = 0;
+
+      function openLightbox(index) {
+        currentIndex = (index + photoFrames.length) % photoFrames.length;
+        const target = photoFrames[currentIndex];
+        const imgEl = target.querySelector('img');
+        const src = target.getAttribute('data-lightbox-src') || imgEl.src;
+        const caption = target.getAttribute('data-lightbox-caption') || imgEl.alt || '';
+        const isGrayscale = imgEl.classList.contains('grayscale');
+
+        modalImg.src = src;
+        modalImg.alt = caption;
+        if (isGrayscale) {
+          modalImg.classList.add('grayscale', 'contrast-110');
+        } else {
+          modalImg.classList.remove('grayscale', 'contrast-110');
+        }
+
+        modalCaption.textContent = caption;
+        modalCounter.textContent = `${currentIndex + 1} / ${photoFrames.length}`;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      photoFrames.forEach((frame, idx) => {
+        frame.addEventListener('click', () => openLightbox(idx));
+      });
+
+      btnClose.addEventListener('click', closeLightbox);
+      btnPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(currentIndex - 1);
+      });
+      btnNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(currentIndex + 1);
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeLightbox();
+      });
+
+      // Keyboard navigation for Lightbox
+      document.addEventListener('keydown', (e) => {
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
+      });
+
+      // Touch Swipe Support for Lightbox on Mobile/Tablet
+      let touchStartX = 0;
+      modal.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      modal.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 45) {
+          if (diff > 0) openLightbox(currentIndex + 1);
+          else openLightbox(currentIndex - 1);
+        }
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
