@@ -850,7 +850,7 @@
             <div class="bg-greige/70 rounded-2xl p-5 border hairline-border space-y-2.5 text-xs sm:text-sm">
               <p class="text-[11px] uppercase tracking-[0.24em] text-taupe font-semibold pb-1 border-b hairline-border">Ficha Técnica</p>
               <p><strong class="font-semibold text-charcoal">Ubicación:</strong> <span id="modal-ficha-ubicacion" class="text-stone-text"></span></p>
-              <p><strong class="font-semibold text-charcoal">Año de Intervención:</strong> <span id="modal-ficha-anio" class="text-stone-text"></span></p>
+              <!-- <p><strong class="font-semibold text-charcoal">Año de Intervención:</strong> <span id="modal-ficha-anio" class="text-stone-text"></span></p> -->
               <p><strong class="font-semibold text-charcoal">Tipo:</strong> <span id="modal-ficha-tipo" class="text-stone-text"></span></p>
               <p><strong class="font-semibold text-charcoal">Autoría / Colaboración:</strong> <span id="modal-ficha-autoria" class="text-stone-text"></span></p>
               <p id="modal-ficha-modalidad-row"><strong class="font-semibold text-charcoal">Modalidad:</strong> <span id="modal-ficha-modalidad" class="text-stone-text"></span></p>
@@ -911,7 +911,7 @@
         categories: ['luminico', 'comercial'],
         modalityBadge: '',
         ubicacion: 'Córdoba 1351 - Rosario',
-        anio: '2025',
+        // anio: '2025',
         tipo: 'Diseño Lumínico',
         autoria: 'Sandra Gregorio — En colaboración directa con la arquitecta Melina Ludmer',
         modalidad: 'Obra ejecutada en local comercial',
@@ -948,7 +948,7 @@
         categories: ['luminico', 'comercial'],
         modalityBadge: '',
         ubicacion: 'Bv. Oroño 770 - Rosario',
-        anio: '2023',
+        // anio: '2023',
         tipo: 'Diseño Lumínico',
         autoria: 'Sandra Gregorio — Iluminación arquitectónica institucional',
         modalidad: 'Sistema automatizado mediante consolas DMX',
@@ -984,7 +984,7 @@
         categories: ['luminico', 'comercial'],
         modalityBadge: '',
         ubicacion: 'Libertad 1180 - Bs As',
-        anio: '2025',
+        // anio: '2025',
         tipo: 'Diseño Lumínico',
         autoria: 'Sandra Gregorio — En conjunto con Estudio Haus de la ciudad de Rosario',
         modalidad: 'Obra ejecutada en hotelería',
@@ -1021,7 +1021,7 @@
         categories: ['luminico', 'comercial'],
         modalityBadge: '',
         ubicacion: 'Italia 1352 - Rosario',
-        anio: '2025',
+        // anio: '2025',
         tipo: 'Diseño Lumínico',
         autoria: 'Sandra Gregorio — Diseño lumínico y calibración técnica para captura de video',
         modalidad: 'Estudio de streaming y transmisión en vivo',
@@ -1060,7 +1060,7 @@
         categories: ['interiorismo', 'comercial'],
         modalityBadge: '',
         ubicacion: 'Puerto Norte, Rosario.',
-        anio: '2024.',
+        // anio: '2024.',
         tipo: 'Interiorismo Integral',
         autoria: 'Luciana Collo — Proyecto integral, mobiliario a medida y dirección de obra',
         modalidad: 'Obra corporativa ejecutada',
@@ -1105,7 +1105,7 @@
         categories: ['interiorismo', 'residencial'],
         modalityBadge: '',
         ubicacion: 'Club de Campo, Ibarlucea.',
-        anio: '2023 - 2024.',
+        // anio: '2023 - 2024.',
         tipo: 'Interiorismo Integral',
         autoria: 'Luciana Collo — Diseño interior completo, mobiliario a medida y dirección de obra',
         modalidad: 'Obra residencial ejecutada',
@@ -1179,7 +1179,7 @@
         categories: ['interiorismo', 'residencial'],
         modalityBadge: '',
         ubicacion: 'Rosario centro, Rosario.',
-        anio: '2023.',
+        // anio: '2023.',
         tipo: 'Interiorismo Integral',
         autoria: 'Luciana Collo — Interiorismo, iluminación y diseño de respaldo a medida',
         modalidad: 'Renovación integral sin obra gruesa',
@@ -1220,7 +1220,7 @@
         categories: ['interiorismo', 'residencial'],
         modalityBadge: '',
         ubicacion: 'Rosario centro, Rosario.',
-        anio: '2023.',
+        // anio: '2023.',
         tipo: 'Interiorismo Integral',
         autoria: 'Luciana Collo — Diseño de mobiliario a medida y dirección de fabricación',
         modalidad: 'Mobiliario a medida ejecutado',
@@ -1260,7 +1260,7 @@
         categories: ['interiorismo', 'residencial'],
         modalityBadge: 'Proyecto 100% Remoto · Planos y Renders 3D',
         ubicacion: 'Rosario centro, Rosario.',
-        anio: '2023.',
+        // anio: '2023.',
         tipo: 'Interiorismo Integral',
         autoria: 'Luciana Collo — Documentación técnica, planos y visualización 3D',
         modalidad: 'Proyecto 100% Remoto · Planos y Renders 3D',
@@ -1393,7 +1393,6 @@
                 <div class="p-6 sm:p-7">
                   <div class="flex items-center justify-between gap-2 text-xs text-stone-text font-medium mb-2">
                     <span>${project.ubicacion.replace(/\.$/, '')}</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-greige text-charcoal">${project.anio.replace(/\.$/, '')}</span>
                   </div>
 
                   <h3 class="font-serif text-2xl sm:text-[26px] text-charcoal leading-snug group-hover:text-taupe transition-colors mb-2.5">
@@ -1478,7 +1477,7 @@
       const modalProjectTitle = document.getElementById('modal-project-title');
       const modalDescription = document.getElementById('modal-description');
       const modalFichaUbicacion = document.getElementById('modal-ficha-ubicacion');
-      const modalFichaAnio = document.getElementById('modal-ficha-anio');
+      // const modalFichaAnio = document.getElementById('modal-ficha-anio');
       const modalFichaTipo = document.getElementById('modal-ficha-tipo');
       const modalFichaAutoria = document.getElementById('modal-ficha-autoria');
       const modalFichaModalidad = document.getElementById('modal-ficha-modalidad');
@@ -1505,7 +1504,7 @@
         modalDescription.innerHTML = p.paragraphs.map(text => `<p>${text}</p>`).join('');
 
         modalFichaUbicacion.textContent = p.ubicacion;
-        modalFichaAnio.textContent = p.anio;
+        // modalFichaAnio.textContent = p.anio;
         modalFichaTipo.textContent = p.tipo;
         modalFichaAutoria.textContent = p.autoria;
         modalFichaModalidad.textContent = p.modalidad;
